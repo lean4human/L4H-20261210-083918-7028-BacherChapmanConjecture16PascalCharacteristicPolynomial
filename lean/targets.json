@@ -24,6 +24,30 @@
           "value": "对素数幂阶数的每个固定偏移量，可以用同一个整数系数多项式描述特征多项式在所有素特征下的修正项。"
         }
       },
+      "review": {
+        "boundary_cases": "The hypotheses keep k=0 and 2*k=q. The case p=2, e=1, k=1 makes the linear exponent negative. In characteristic three, both monic factors stay nonzero.",
+        "correspondence": {
+          "conclusion": "For each offset there is one monic reciprocal integer polynomial of exact degree 4*k, and it gives the displayed size-q+k factorization after coefficient reduction.",
+          "correspondence": "Fin n, natDegree and reflect implement the index set, degree and reciprocity. ZMod p and RatFunc express reduction and signed integer powers in the given order.",
+          "definitions": "The target uses zero-based binomial matrix entries, det(tI−P) for the characteristic polynomial, and 0, 1 and −1 for the three centered residue branches.",
+          "hypotheses": "The offset is a nonnegative integer. After the witness is chosen, p is prime, q=p^e with e positive, and 2*k≤q.",
+          "reviewer": "site-review-jKUb1amLSCLj6RO0VqKoO9P0w1jtVlo07m5sDuVXuis",
+          "scope": "The target covers Conjecture 1.6 with the positive prime-power convention. Exponent zero, if admitted by convention, has q=1 and k=0 and follows from the one by one matrix.",
+          "source_statement": "Conjecture 1.6, printed and PDF page 4 of arXiv:math/0212144v2, uses the matrix and characteristic polynomial defined on pages 1–2."
+        },
+        "dependencies": "The target imports Mathlib. The attached proof imports the fixed TrureTuring module for BacherChapman.result and uses its rational function conjunct.",
+        "domains": "k and e are natural numbers with e positive, p is a prime natural number, the witness is in Polynomial ℤ, and the identity is in RatFunc (ZMod p).",
+        "evidence": {
+          "audit_sha256": "a86c9817626b9bcb67f8bae0099c259da52add00c2d221414fa159a7844a4572",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f3a4c4b787ea1ad96f8c75a6335ee7c1e70a935810c381c59427e89f75228fbd"
+        },
+        "nonvacuity": "For every k and each prime p, positive powers of p eventually reach 2*k. The first prime p=2 already gives a boundary instance q=2, k=1.",
+        "preparer": "site-publication-ebd6ad56c23f2e7c8227d36997509e51ddecd447",
+        "reviewer": "site-review-jKUb1amLSCLj6RO0VqKoO9P0w1jtVlo07m5sDuVXuis",
+        "source_sha256": "3a6523fd37d22163f9e1664fbf7b23dc8b71a72a033148dc6fcc8bf092f3d740",
+        "target_digest": "178cf377b603fd09451d2e852f2b4e63fd4a7b6afceb3bf1a09b8774254a666e"
+      },
       "source": {
         "authors": [
           "Roland Bacher",
@@ -35,7 +59,7 @@
         "revision": "ebd6ad56c23f2e7c8227d36997509e51ddecd447",
         "sha256": "3a6523fd37d22163f9e1664fbf7b23dc8b71a72a033148dc6fcc8bf092f3d740"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "178cf377b603fd09451d2e852f2b4e63fd4a7b6afceb3bf1a09b8774254a666e"
     }
   }
