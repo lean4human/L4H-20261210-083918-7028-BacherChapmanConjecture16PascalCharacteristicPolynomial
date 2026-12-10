@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $P_n=(\\binom{i+j}{i})_{0\\le i,j<n}$ be the symmetric Pascal matrix",
+      "id": "pascal-matrix",
+      "lean_fragment": "def BacherChapmanTarget.pascal (R : Type*) [Semiring R] (n : ℕ) : Matrix (Fin n) (Fin n) R :=\n  Matrix.of fun i j => ((i.val + j.val).choose i.val : R)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $\\chi_n(t)=\\det(tI_n-P_n)$.",
+      "id": "characteristic-polynomial",
+      "lean_fragment": "lift (BacherChapmanTarget.pascal (ZMod p) (q + k)).charpoly",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every integer $k\\ge0$ there exists a monic polynomial $c_k(t)\\in\\mathbb Z[t]$ of degree $4k$ satisfying $c_k(t)=t^{4k}c_k(t^{-1})$",
+      "id": "integral-reciprocal-witness",
+      "lean_fragment": "∀ k : ℕ, ∃ c : Polynomial ℤ,\n    c.Monic ∧ c.natDegree = 4 * k ∧ c.reflect (4 * k) = c ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every prime $p$ and every power $q=p^e$ with $e\\ge1$ and $2k\\le q$, the same $c_k$ satisfies",
+      "id": "prime-power-domain",
+      "lean_fragment": "∀ (p : ℕ) [Fact p.Prime] (e : ℕ), 0 < e → 2 * k ≤ p ^ e →\n      let q := p ^ e",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $\\epsilon(q)$ is the unique element of $\\{-1,0,1\\}$ congruent to $q$ modulo $3$",
+      "id": "centered-residue",
+      "lean_fragment": "def BacherChapmanTarget.epsilon (q : ℕ) : ℤ :=\n  if q % 3 = 0 then 0 else if q % 3 = 1 then 1 else -1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\overline{\\chi}_{q+k}(t)=\n(t^2+t+1)^{(q-\\epsilon(q))/3-k}\n(t-1)^{(q+2\\epsilon(q))/3-k}\\overline{c}_k(t)\n\\quad\\text{in }\\mathbb F_p(t).\n$$",
+      "id": "signed-power-factorization",
+      "lean_fragment": "lift (BacherChapmanTarget.pascal (ZMod p) (q + k)).charpoly =\n        lift (X ^ 2 + X + 1) ^ (((q : ℤ) - BacherChapmanTarget.epsilon q) / 3 - (k : ℤ)) *\n        lift (X - 1) ^ (((q : ℤ) + 2 * BacherChapmanTarget.epsilon q) / 3 - (k : ℤ)) *\n        lift (c.map (Int.castRingHom (ZMod p)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The exponents in the displayed identity are integers and may be negative. The equality uses the rational function field $\\mathbb F_p(t)$, with polynomials embedded by the usual inclusion.",
+      "id": "coefficient-reduction-and-field",
+      "lean_fragment": "let lift := algebraMap (Polynomial (ZMod p)) (RatFunc (ZMod p))\n      lift (BacherChapmanTarget.pascal (ZMod p) (q + k)).charpoly =\n        lift (X ^ 2 + X + 1) ^ (((q : ℤ) - BacherChapmanTarget.epsilon q) / 3 - (k : ℤ)) *\n        lift (X - 1) ^ (((q : ℤ) + 2 * BacherChapmanTarget.epsilon q) / 3 - (k : ℤ)) *\n        lift (c.map (Int.castRingHom (ZMod p)))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ebd6ad56c23f2e7c8227d36997509e51ddecd447",
+  "reading": {
+    "en": {
+      "contribution": "The registered Lean proposition expresses the common monic reciprocal witness and the signed-exponent factorization in the rational function field over the prime field.",
+      "credit": "Roland Bacher and Robin Chapman posed Conjecture 1.6 in arXiv:math/0212144v2. TrureTuring contributors supplied the full Lean proof in the pinned BacherChapman.result.",
+      "motivation": "Proposition 1.2 factors the characteristic polynomial at a prime-power matrix size. Conjecture 1.6 asks for a single integral correction describing an upward offset in every prime characteristic.",
+      "statement": "Let $P_n=(\\binom{i+j}{i})_{0\\le i,j<n}$ be the symmetric Pascal matrix and let $\\chi_n(t)=\\det(tI_n-P_n)$. Is it true that for every integer $k\\ge0$ there exists a monic polynomial $c_k(t)\\in\\mathbb Z[t]$ of degree $4k$ satisfying $c_k(t)=t^{4k}c_k(t^{-1})$ and the following property?\n\nFor every prime $p$ and every power $q=p^e$ with $e\\ge1$ and $2k\\le q$, the same $c_k$ satisfies\n$$\n\\overline{\\chi}_{q+k}(t)=\n(t^2+t+1)^{(q-\\epsilon(q))/3-k}\n(t-1)^{(q+2\\epsilon(q))/3-k}\\overline{c}_k(t)\n\\quad\\text{in }\\mathbb F_p(t).\n$$\nHere $\\epsilon(q)$ is the unique element of $\\{-1,0,1\\}$ congruent to $q$ modulo $3$, and the bars denote coefficient reduction modulo $p$.",
+      "title": "Bacher–Chapman Conjecture 1.6 on characteristic polynomials of symmetric Pascal matrices"
+    },
+    "zh": {
+      "contribution": "Lean 登记同一个首一互反多项式见证，并在素域上的有理函数域中表述带整数指数的因式分解。",
+      "credit": "Roland Bacher 与 Robin Chapman 在 arXiv:math/0212144v2 提出猜想 1.6。TrureTuring 贡献者在固定声明 BacherChapman.result 给出完整 Lean 证明。",
+      "motivation": "命题 1.2 分解素数幂阶对称帕斯卡矩阵的特征多项式。猜想 1.6 询问阶数增加固定偏移量后，能否在所有素特征下共用一个整数系数的修正多项式。",
+      "statement": "设 $P_n=(\\binom{i+j}{i})_{0\\le i,j<n}$ 为对称帕斯卡矩阵，$\\chi_n(t)=\\det(tI_n-P_n)$。对每个整数 $k\\ge0$，是否存在一个次数为 $4k$ 的首一多项式 $c_k(t)\\in\\mathbb Z[t]$，满足 $c_k(t)=t^{4k}c_k(t^{-1})$ 及以下性质？\n\n对任意素数 $p$ 和任意满足 $e\\ge1$、$2k\\le q$ 的素数幂 $q=p^e$，同一个 $c_k$ 都满足\n$$\n\\overline{\\chi}_{q+k}(t)=\n(t^2+t+1)^{(q-\\epsilon(q))/3-k}\n(t-1)^{(q+2\\epsilon(q))/3-k}\\overline{c}_k(t)\n\\quad\\text{于 }\\mathbb F_p(t).\n$$\n其中 $\\epsilon(q)$ 是 $\\{-1,0,1\\}$ 中与 $q$ 模 $3$ 同余的唯一元素，上横线表示将系数模 $p$ 约化。",
+      "title": "Bacher–Chapman 关于对称帕斯卡矩阵特征多项式的猜想 1.6"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-083918-7028-BacherChapmanConjecture16PascalCharacteristicPolynomial",
+  "review_scope": {
+    "boundary_cases": "The hypotheses keep k=0 and 2*k=q. The case p=2, e=1, k=1 makes the linear exponent negative. In characteristic three, both monic factors stay nonzero.",
+    "correspondence": {
+      "conclusion": "For each offset there is one monic reciprocal integer polynomial of exact degree 4*k, and it gives the displayed size-q+k factorization after coefficient reduction.",
+      "correspondence": "Fin n, natDegree and reflect implement the index set, degree and reciprocity. ZMod p and RatFunc express reduction and signed integer powers in the given order.",
+      "definitions": "The target uses zero-based binomial matrix entries, det(tI−P) for the characteristic polynomial, and 0, 1 and −1 for the three centered residue branches.",
+      "hypotheses": "The offset is a nonnegative integer. After the witness is chosen, p is prime, q=p^e with e positive, and 2*k≤q.",
+      "reviewer": "site-review-jKUb1amLSCLj6RO0VqKoO9P0w1jtVlo07m5sDuVXuis",
+      "scope": "The target covers Conjecture 1.6 with the positive prime-power convention. Exponent zero, if admitted by convention, has q=1 and k=0 and follows from the one by one matrix.",
+      "source_statement": "Conjecture 1.6, printed and PDF page 4 of arXiv:math/0212144v2, uses the matrix and characteristic polynomial defined on pages 1–2."
+    },
+    "dependencies": "The target imports Mathlib. The attached proof imports the fixed TrureTuring module for BacherChapman.result and uses its rational function conjunct.",
+    "domains": "k and e are natural numbers with e positive, p is a prime natural number, the witness is in Polynomial ℤ, and the identity is in RatFunc (ZMod p).",
+    "nonvacuity": "For every k and each prime p, positive powers of p eventually reach 2*k. The first prime p=2 already gives a boundary instance q=2, k=1.",
+    "preparer": "site-publication-ebd6ad56c23f2e7c8227d36997509e51ddecd447",
+    "reviewer": "site-review-jKUb1amLSCLj6RO0VqKoO9P0w1jtVlo07m5sDuVXuis",
+    "source_sha256": "3a6523fd37d22163f9e1664fbf7b23dc8b71a72a033148dc6fcc8bf092f3d740",
+    "target_digest": "178cf377b603fd09451d2e852f2b4e63fd4a7b6afceb3bf1a09b8774254a666e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Roland Bacher",
+      "Robin Chapman"
+    ],
+    "locator": "arXiv:math/0212144v2, §1, Conjecture 1.6, printed and PDF p. 4. Matrix and characteristic polynomial definitions on pp. 1–2.",
+    "path": "README.md",
+    "prior_credit": "Bacher and Chapman state the conjecture in the cited preprint. TrureTuring contributors provide a full Lean proof at the cited fixed declaration.",
+    "revision": "ebd6ad56c23f2e7c8227d36997509e51ddecd447",
+    "sha256": "3a6523fd37d22163f9e1664fbf7b23dc8b71a72a033148dc6fcc8bf092f3d740"
+  },
+  "source_digest": "3a6523fd37d22163f9e1664fbf7b23dc8b71a72a033148dc6fcc8bf092f3d740",
+  "sources": {
+    "README.md": {
+      "sha256": "3a6523fd37d22163f9e1664fbf7b23dc8b71a72a033148dc6fcc8bf092f3d740"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Polynomial\n\n/-- The symmetric Pascal matrix of order n, with zero-based indices. -/\ndef BacherChapmanTarget.pascal (R : Type*) [Semiring R] (n : ℕ) : Matrix (Fin n) (Fin n) R :=\n  Matrix.of fun i j => ((i.val + j.val).choose i.val : R)\n\n/-- The representative of q modulo 3 in the set {-1, 0, 1}. -/\ndef BacherChapmanTarget.epsilon (q : ℕ) : ℤ :=\n  if q % 3 = 0 then 0 else if q % 3 = 1 then 1 else -1\n\n/-- Bacher and Chapman, Conjecture 1.6 in arXiv:math/0212144v2, p. 4. -/\ndef wishpool_target_prop : Prop :=\n  ∀ k : ℕ, ∃ c : Polynomial ℤ,\n    c.Monic ∧ c.natDegree = 4 * k ∧ c.reflect (4 * k) = c ∧\n    ∀ (p : ℕ) [Fact p.Prime] (e : ℕ), 0 < e → 2 * k ≤ p ^ e →\n      let q := p ^ e\n      let lift := algebraMap (Polynomial (ZMod p)) (RatFunc (ZMod p))\n      lift (BacherChapmanTarget.pascal (ZMod p) (q + k)).charpoly =\n        lift (X ^ 2 + X + 1) ^ (((q : ℤ) - BacherChapmanTarget.epsilon q) / 3 - (k : ℤ)) *\n        lift (X - 1) ^ (((q : ℤ) + 2 * BacherChapmanTarget.epsilon q) / 3 - (k : ℤ)) *\n        lift (c.map (Int.castRingHom (ZMod p)))\n",
+    "state": "preparing",
+    "target_digest": "178cf377b603fd09451d2e852f2b4e63fd4a7b6afceb3bf1a09b8774254a666e"
+  },
+  "target_id": "proposition"
+}
