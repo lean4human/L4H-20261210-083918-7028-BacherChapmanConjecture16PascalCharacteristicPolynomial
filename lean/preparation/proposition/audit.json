@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Fin 0 gives the empty matrix and Fin 1 gives the one by one matrix whose single entry is one.",
+      "clause": "pascal-matrix",
+      "conclusion": "The construction yields the same square symmetric Pascal matrix used in the characteristic polynomial.",
+      "definitions": "The entry at (i,j) is Nat.choose (i+j) i, cast from the naturals to the coefficient semiring.",
+      "dependencies": "The target uses Mathlib Fin, Matrix.of and Nat.choose with the ordinary natural-number cast.",
+      "hypotheses": "The formula for entries requires i and j to be in range, as enforced by Fin n on each index.",
+      "nonvacuity": "For n=2 the range contains 0 and 1, and the entry at (1,1) is the integer 2 before reduction.",
+      "quantifiers": "For each matrix size n, both indices range over the n integers starting at zero.",
+      "scope_and_credit": "This is Bacher and Chapman’s definition on printed page 1 and is used here at size q+k.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At size one the convention gives t−1. In characteristic two its image has the same interpretation.",
+      "clause": "characteristic-polynomial",
+      "conclusion": "The polynomial on the left is the reduction of chi for q+k, since coefficient reduction commutes with the determinant.",
+      "definitions": "Mathlib Matrix.charpoly gives the determinant of X times the identity minus the matrix, matching the order of subtraction in the source.",
+      "dependencies": "The determinant is formed over the polynomial ring, and the algebra map embeds its image into the rational function field.",
+      "hypotheses": "The matrix used on the left has coefficients in ZMod p, obtained by reducing its integer entries.",
+      "nonvacuity": "Prime powers such as q=2 give admissible sizes at k=0 and k=1, so the definition applies to actual instances.",
+      "quantifiers": "The conjectural identity evaluates the characteristic polynomial at n=q+k for every admissible prime power.",
+      "scope_and_credit": "Printed pages 1–2 define chi. The conjecture on page 4 uses q+k, while Theorem 1.3 concerns q−k.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k=0 monicity and exact degree zero force c to be 1, which is fixed by reflection.",
+      "clause": "integral-reciprocal-witness",
+      "conclusion": "The witness is fixed by reversal, which is the polynomial form of c(t)=t^(4*k)c(t^(-1)).",
+      "definitions": "For a monic polynomial with natDegree 4*k, reflect at 4*k expresses the source’s coefficient reversal.",
+      "dependencies": "Mathlib’s Polynomial ℤ and Polynomial.reflect encode the ordinary integer coefficients and the degree-specific reversal used in the source.",
+      "hypotheses": "The offset is nonnegative, and the witness is monic over the integers with exact natural degree 4*k.",
+      "nonvacuity": "For k>0 the prescribed degree is positive and the monicity condition gives a nonzero witness of exactly that degree.",
+      "quantifiers": "The quantifier selects c after k and before p and e, so one integral witness works across the admissible prime powers.",
+      "scope_and_credit": "Bacher and Chapman ask for existence. The fixed BacherChapman.result supplies a particular choice and proves its properties.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If the source wording admits e=0, then q=1 forces k=0 and c=1, and the identity reduces to chi_1=t−1.",
+      "clause": "prime-power-domain",
+      "conclusion": "The same witness is required at each admissible prime power, including the equality case 2*k=q.",
+      "definitions": "The power q is p^e in the natural numbers, and Fact p.Prime records that p is a prime.",
+      "dependencies": "Primality gives the prime field ZMod p used for coefficient reduction and for the rational function field.",
+      "hypotheses": "The two Lean implications require 0<e and 2*k≤p^e. The latter is exactly k≤q/2 for nonnegative k.",
+      "nonvacuity": "For any fixed k and prime p, p≥2 and its positive powers are unbounded, so some e satisfies the size bound.",
+      "quantifiers": "For the already chosen witness, the conclusion ranges over every prime p and every positive natural exponent e.",
+      "scope_and_credit": "The frozen convention treats prime powers as positive-exponent powers. The fixed upstream theorem also covers exponent zero.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The branch epsilon=0 applies when p=3, and epsilon=−1 applies when q has remainder two.",
+      "clause": "centered-residue",
+      "conclusion": "The two exponent numerators are divisible by three, since q−epsilon and q+2*epsilon have the same residue zero.",
+      "definitions": "The three Nat.mod outcomes 0, 1 and 2 are represented in ℤ by 0, 1 and −1 respectively.",
+      "dependencies": "The target uses natural-number remainder for the case split and returns the signed representative in ℤ.",
+      "hypotheses": "The residue definition depends only on q modulo 3 and thus applies uniformly to all admissible q.",
+      "nonvacuity": "The admissible powers q=3, q=4 and q=2 realize the residue representatives 0, 1 and −1.",
+      "quantifiers": "The same residue representative is used in the two exponents for each admissible q.",
+      "scope_and_credit": "The residue prescription appears in Bacher and Chapman’s Proposition 1.2 and again in Conjecture 1.6.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At p=2, e=1, k=1 the quadratic exponent is zero and the linear exponent is −1, so inversion is genuinely needed.",
+      "clause": "signed-power-factorization",
+      "conclusion": "The asserted congruence is the rational function equality for chi at q+k, with exponents (q−epsilon)/3−k and (q+2*epsilon)/3−k in that order.",
+      "definitions": "The two factors are the embedded polynomials X²+X+1 and X−1, and their powers are taken with signed integer exponents.",
+      "dependencies": "The powers use integer casts of q and k and the canonical map into RatFunc (ZMod p). Each numerator in the two divisions by three is divisible by three.",
+      "hypotheses": "The equality is under primality, positive exponent e and the inclusive bound 2*k≤q, with no positivity requirement on either factor exponent.",
+      "nonvacuity": "Both factor polynomials are monic and nonzero in every prime field, so even at p=3 the embedded factors can be inverted.",
+      "quantifiers": "For each k, the equality is required for all admissible p and e using the previously selected witness.",
+      "scope_and_credit": "This is Conjecture 1.6 on page 4. The rational function formulation is supplied by the final conjunct of BacherChapman.result.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At p=3 the quadratic equals (t−1)² after reduction and both monic factors still represent nonzero rational functions.",
+      "clause": "coefficient-reduction-and-field",
+      "conclusion": "The bars in the frozen statement denote coefficient reduction, and the signed-exponent identity is an equality in the rational function field.",
+      "definitions": "Int.castRingHom reduces the integer coefficients of c modulo p, and algebraMap embeds each resulting polynomial into RatFunc (ZMod p).",
+      "dependencies": "Matrix entries are cast to ZMod p before forming charpoly, which agrees with reducing the determinant polynomial coefficient by coefficient.",
+      "hypotheses": "Primality is available at each instance. The embedding is taken for the polynomial ring over that prime field.",
+      "nonvacuity": "The constant polynomial 1 maps to 1 and the monic witness retains its leading coefficient, including in the smallest prime field.",
+      "quantifiers": "All coefficient reductions and embeddings are made at the prime p quantified after the integer witness has been chosen.",
+      "scope_and_credit": "The source writes congruence modulo p. The frozen wording makes explicit the field needed by its signed exponents.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f3a4c4b787ea1ad96f8c75a6335ee7c1e70a935810c381c59427e89f75228fbd",
+  "repository": "lean4human/L4H-20261210-083918-7028-BacherChapmanConjecture16PascalCharacteristicPolynomial",
+  "reviewer_operation": "site-review-jKUb1amLSCLj6RO0VqKoO9P0w1jtVlo07m5sDuVXuis",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript and translations account for the symmetric Pascal matrix, the characteristic polynomial convention and every clause of Conjecture 1.6. One integral monic reciprocal witness of exact degree 4*k is chosen for each k. The factorization uses that witness at every admissible prime power with the same bounds, the centered residue, the same two signed exponents and coefficient reduction. The possible q=1 convention adds the direct k=0 identity. The later conjectures and remarks are separately located in the source.",
+  "source_digest": "3a6523fd37d22163f9e1664fbf7b23dc8b71a72a033148dc6fcc8bf092f3d740",
+  "target_id": "proposition"
+}
