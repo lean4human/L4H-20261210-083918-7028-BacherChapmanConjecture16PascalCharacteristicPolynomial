@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-083918-7028-BacherChapmanConjecture16PascalCharacteristicPolynomial",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $P_n=(\\binom{i+j}{i})_{0\\le i,j<n}$ be the symmetric Pascal matrix and let $\\chi_n(t)=\\det(tI_n-P_n)$. Is it true that for every integer $k\\ge0$ there exists a monic polynomial $c_k(t)\\in\\mathbb Z[t]$ of degree $4k$ satisfying $c_k(t)=t^{4k}c_k(t^{-1})$ and the following property?\n\nFor every prime $p$ and every power $q=p^e$ with $e\\ge1$ and $2k\\le q$, the same $c_k$ satisfies\n$$\n\\overline{\\chi}_{q+k}(t)=\n(t^2+t+1)^{(q-\\epsilon(q))/3-k}\n(t-1)^{(q+2\\epsilon(q))/3-k}\\overline{c}_k(t)\n\\quad\\text{in }\\mathbb F_p(t).\n$$\nHere $\\epsilon(q)$ is the unique element of $\\{-1,0,1\\}$ congruent to $q$ modulo $3$, and the bars denote coefficient reduction modulo $p$.",
+          "title": "Bacher–Chapman Conjecture 1.6 on characteristic polynomials of symmetric Pascal matrices",
+          "value": "For each offset from a prime-power matrix size, a single integral polynomial accounts for the correction to the characteristic polynomial in every prime characteristic."
+        },
+        "zh": {
+          "statement": "设 $P_n=(\\binom{i+j}{i})_{0\\le i,j<n}$ 为对称帕斯卡矩阵，$\\chi_n(t)=\\det(tI_n-P_n)$。对每个整数 $k\\ge0$，是否存在一个次数为 $4k$ 的首一多项式 $c_k(t)\\in\\mathbb Z[t]$，满足 $c_k(t)=t^{4k}c_k(t^{-1})$ 及以下性质？\n\n对任意素数 $p$ 和任意满足 $e\\ge1$、$2k\\le q$ 的素数幂 $q=p^e$，同一个 $c_k$ 都满足\n$$\n\\overline{\\chi}_{q+k}(t)=\n(t^2+t+1)^{(q-\\epsilon(q))/3-k}\n(t-1)^{(q+2\\epsilon(q))/3-k}\\overline{c}_k(t)\n\\quad\\text{于 }\\mathbb F_p(t).\n$$\n其中 $\\epsilon(q)$ 是 $\\{-1,0,1\\}$ 中与 $q$ 模 $3$ 同余的唯一元素，上横线表示将系数模 $p$ 约化。",
+          "title": "Bacher–Chapman 关于对称帕斯卡矩阵特征多项式的猜想 1.6",
+          "value": "对素数幂阶数的每个固定偏移量，可以用同一个整数系数多项式描述特征多项式在所有素特征下的修正项。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Roland Bacher",
+          "Robin Chapman"
+        ],
+        "locator": "arXiv:math/0212144v2, §1, Conjecture 1.6, printed and PDF p. 4. Matrix and characteristic polynomial definitions on pp. 1–2.",
+        "path": "README.md",
+        "prior_credit": "Bacher and Chapman state the conjecture in the cited preprint. TrureTuring contributors provide a full Lean proof at the cited fixed declaration.",
+        "revision": "ebd6ad56c23f2e7c8227d36997509e51ddecd447",
+        "sha256": "3a6523fd37d22163f9e1664fbf7b23dc8b71a72a033148dc6fcc8bf092f3d740"
+      },
+      "state": "preparing",
+      "target_digest": "178cf377b603fd09451d2e852f2b4e63fd4a7b6afceb3bf1a09b8774254a666e"
+    }
+  }
 }
